@@ -1,0 +1,22 @@
+# Art skill Ngũ Hành (png)
+Thư mục con: `1x` = đúng lưới pixel, `xN` = phóng to nearest, `sheet_*.png` = dải frame.
+- `hoa_1_thuong_lua/bay` — 4 frame 32x16px: Thương lửa đang bay (hướng sang phải)
+- `hoa_1_thuong_lua/no` — 6 frame 48x48px: Nổ AoE: cầu lửa + vòng chấn động + khói
+- `hoa_2_phun_lua/luong_lua` — 6 frame 64x32px: Luồng lửa hình nón, gốc ở mép trái
+- `hoa_2_phun_lua/trang_thai_chay` — 4 frame 16x16px: Overlay cháy đặt lên quái
+- `moc_1_sinh_khi/hoi_mau_mana` — 8 frame 40x40px: Vòng sáng + lá diệp lục + hạt mana + dấu cộng
+- `moc_2_day_leo/vung_day_leo` — 8 frame 64x64px: Vùng dây leo: frame 0-3 mọc, 4-7 lặp
+- `moc_2_day_leo/troi_chan` — 4 frame 16x20px: Overlay dây trói chân
+- `thuy_1_kiem_khi/lat_kiem` — 6 frame 40x32px: Vệt kiếm khí cong, bay sang phải
+- `thuy_2_rong_nuoc/rong` — 6 frame 72x32px: Rồng nước, đầu hướng sang phải
+- `kim_1_mua_kiem_khi/chum_kiem` — 4 frame 48x32px: Chùm 7 kiếm khí + vệt sáng
+- `kim_1_mua_kiem_khi/kiem_don` — 4 frame 24x7px: Một kiếm khí đơn
+- `kim_2_khien_kim_loai/khien_2_luot` — 8 frame 40x40px: 2 tấm khiên xoay (còn 2 lượt)
+- `kim_2_khien_kim_loai/khien_1_luot` — 8 frame 40x40px: 1 tấm khiên xoay (còn 1 lượt)
+- `kim_2_khien_kim_loai/tia_lua_chan_don` — 5 frame 24x24px: Tia lửa kim loại khi chặn 1 đòn
+- `tho_1_song_dat/song_dat` — 8 frame 80x24px: Gờ đất trồi dần về phía trước
+- `tho_1_song_dat/choang` — 4 frame 20x12px: Sao choáng trên đầu mục tiêu
+- `tho_2_giap_da/nguyen_ven` — 4 frame 40x40px: Giáp đá nguyên vẹn
+- `tho_2_giap_da/nut` — 4 frame 40x40px: Giáp đá nứt (khi bị đánh)
+- `tho_2_giap_da/vo` — 4 frame 40x40px: Giáp đá sắp vỡ
+- `tho_2_giap_da/manh_vo_khi_trung_don` — 5 frame 24x24px: Mảnh đá văng khi trúng đòn
