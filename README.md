@@ -1,57 +1,93 @@
-# ⚔️ Chiến Binh Ngũ Hành: Kẻ Được Triệu Hồi
+# Chiến Binh Ngũ Hành: Kẻ Được Triệu Hồi
 
-> Game **2D Top-Down Isekai Action RPG** phong cách pixel-art viết bằng **Python** & **Pygame**, tích hợp điều khiển **2 tay qua webcam** bằng **MediaPipe HandLandmarker** (tay trái làm Analog Joystick di chuyển, tay phải chọn hệ & kết ấn Ngũ Hành), kèm bàn phím dự phòng.
+Game hành động Pygame, 2D nhìn từ trên xuống, lấy cảm hứng từ Ngũ Hành (Hỏa, Thủy, Mộc, Kim, Thổ).
+Bạn điều khiển bằng **hai tay**: một tay lái nhân vật (Joystick), tay còn lại **kết ấn** trước webcam để chọn nguyên tố và tung chiêu.
 
----
+## Tính năng chính
+- **Điều khiển 2 tay**: Joystick di chuyển + nhận diện cử chỉ kết ấn bằng webcam (MediaPipe). Có thể chơi bằng bàn phím khi không có webcam.
+- **5 nguyên tố, 10 chiêu thức**, mỗi hệ có 2 chiêu:
 
-## 📸 Hình ảnh / Demo
-<!-- Bạn có thể bỏ ảnh chụp màn hình vào thư mục docs/ rồi mở comment dưới đây -->
-<!-- ![Gameplay Preview](docs/preview.png) -->
-- **Video demo / Bản phát hành:** *(Đính kèm link YouTube/Drive hoặc mục GitHub Releases tại đây)*
+| Hệ | Chiêu 1 | Chiêu 2 |
+|---|---|---|
+| Hỏa | Song Hỏa Cầu | Phun Lửa |
+| Thủy | Sóng Thần | Mưa Băng |
+| Mộc | Gai Xuyên Tâm | Rừng Trói |
+| Kim | Vạn Kiếm | Phi Kiếm Truy Hồn |
+| Thổ | Địa Chấn | Kim Cang Thuẫn |
 
----
+- Quái thường, quái bắn, tinh anh và boss (Ma Vương), có trạng thái đòn đánh riêng.
+- Luồng cốt truyện theo chương, bản đồ chống kẹt, âm thanh, HUD `1-000`.
+- **Pixel art PNG riêng** (không sinh bằng code), tự động dùng bản vẽ tay nếu thiếu file.
 
-## ✨ Điểm nổi bật & Kỹ thuật
-- **Điều khiển 2 tay đa luồng (Computer Vision):**
-  - Chạy luồng camera riêng (`gesture.py`) kết hợp **OpenCV** và **MediaPipe HandLandmarker** để không làm tụt FPS game.
-  - Hỗ trợ **Analog Joystick** trên tay di chuyển (có `deadzone`, làm mượt vector, hỗ trợ lật gương camera).
-  - Nhận diện cử chỉ tay kết ấn bao gồm số ngón (`0–5`) và các dáng đặc trưng: **Like**, **Rock & Roll**, **3 ngón giữa chụm lại**.
-- **Hệ thống chiến đấu Ngũ Hành (5 nguyên tố – 10 kỹ năng):**
-  - Mỗi nguyên tố (**Hỏa, Mộc, Thủy, Kim, Thổ**) có bộ thao tác tay kết ấn 3 bước và 2 kỹ năng riêng biệt kèm hiệu ứng trạng thái (cháy, hồi máu/mana, trói chân, khiên chặn đòn, choáng, giáp đá...).
-- **Cơ chế Boss lớp nguyên tố & Tương khắc:**
-  - Boss có khả năng tạo **lớp nguyên tố** bảo vệ, cường hóa đòn đánh theo đúng nguyên tố đó và giảm sát thương từ hệ không khắc chế.
-  - Người chơi phải dùng **đúng nguyên tố tương khắc** để phá lớp, gây choáng/mất phòng thủ tạm thời rồi dồn sát thương.
-- **Tích hợp tài nguyên Pixel-Art & Fallback an toàn:**
-  - Quản lý tập trung qua `asset_loader.py` với bộ cache tối ưu cho `element_icons`, `skill_art` và `pixel_art`.
-  - Tự động giữ nét pixel khi scale và có cơ chế fallback vẽ thủ công nếu thiếu file hoặc chạy với cờ `--no-assets`.
+## Cài đặt
+Cần Python 3.10+.
 
----
+```
+pip install -r requirements.txt
+```
+Gồm: `pygame-ce`, `mediapipe`, `opencv-contrib-python`, `numpy`.
 
-## 🖐️ Cơ chế kết ấn 5 nguyên tố
+## Chạy game
+```
+python main.py                       # toàn màn hình, dùng webcam
+python main.py --windowed            # chạy trong cửa sổ
+python main.py --windowed --no-cam   # không dùng webcam (chơi bằng bàn phím)
+python main.py --no-assets           # tắt ảnh PNG, dùng cách vẽ thủ công
+```
 
-| Nguyên tố | Chiêu 1 | Chiêu 2 |
-| :--- | :--- | :--- |
-| **Hỏa** | `Nắm (0)` → `2 ngón` → `Nắm (0)` *(Thương lửa)* | `Nắm (0)` → `Nắm (0)` → `5 ngón` *(Phun lửa)* |
-| **Mộc** | `Like` → `Nắm (0)` → `2 ngón` *(Sinh khí thiên nhiên)* | `5 ngón` → `Nắm (0)` → `5 ngón` *(Vùng dây leo)* |
-| **Thủy** | `1 ngón` → `2 ngón` → `1 ngón` *(Thủy kiếm khí)* | `Nắm (0)` → `Nắm (0)` → `Rock & Roll` *(Rồng nước)* |
-| **Kim** | `1 ngón` → `1 ngón` → `1 ngón` *(Mưa kiếm khí)* | `3 ngón giữa chụm lại` *(Khiên kim loại)* |
-| **Thổ** | `Nắm (0)` → `2 ngón` → `5 ngón` *(Sóng đất)* | `Nắm (0)` → `Nắm (0)` → `Nắm (0)` *(Giáp đất đá)* |
+## Điều khiển
+**Kết ấn bằng webcam**: nắm đấm (ấn khởi) rồi giơ 1 đến 5 ngón để chọn nguyên tố. Mỗi hệ có hai chuỗi ấn:
 
-### Vòng tương khắc phá lớp Boss
-- **Thủy** khắc **Hỏa**
-- **Thổ** khắc **Thủy**
-- **Mộc** khắc **Thổ**
-- **Kim** khắc **Mộc**
-- **Hỏa** khắc **Kim**
+- Nắm - 2 ngón - Nắm: chiêu 1
+- Nắm - 5 ngón - Nắm: chiêu 2
 
----
+Chuỗi có thể đổi trong `config.py` (`SEQUENCES`). Game tự báo lỗi nếu chuỗi vi phạm luật (động tác đầu phải là nắm đấm, hai động tác liền nhau phải khác nhau, hai chuỗi của một hệ phải khác nhau).
 
-## 🚀 Cài đặt & Chạy game
+**Bàn phím / chuột**
+| Phím | Tác dụng |
+|---|---|
+| `1`-`5` | Chọn nguyên tố |
+| `Z` / `X` / `C` | Nhập từng bước ấn (nắm / 2 ngón / 5 ngón) |
+| `F` / `V` | Tung nhanh chiêu 1 / chiêu 2 |
+| `Space` hoặc chuột trái | Đánh thường (giữ thế chọn hệ cũng tự đánh) |
+| `P` / `Esc` | Tạm dừng |
+| `F11` | Bật/tắt toàn màn hình |
+| `T` (ở sảnh) | Mở bản đồ di chuyển giữa các vùng |
 
-### Yêu cầu
-- Python **3.10+** (khuyến nghị)
-- Webcam (tùy chọn; có thể chạy bằng bàn phím với cờ `--no-cam`)
+## Cấu trúc thư mục
+```
+ngu_hanh/
+├─ main.py          Vòng lặp chính, cốt truyện, trạng thái game
+├─ config.py        Hằng số, danh sách chiêu (SKILLS), chuỗi ấn (SEQUENCES)
+├─ player.py        Nhân vật chính
+├─ enemies.py       Quái, quái bắn, tinh anh, boss, totem
+├─ combat.py        Xử lý chiêu thức, đạn, vùng, hiệu ứng
+├─ elements.py      Chọn nguyên tố, nhập ấn từ bàn phím
+├─ gesture.py       Nhận diện cử chỉ webcam
+├─ ui.py            Vẽ HUD, thanh nguyên tố, nhân vật, quái, hiệu ứng
+├─ art.py           Vẽ thủ công (dùng làm fallback)
+├─ asset_loader.py  Nạp PNG, cache, fallback
+├─ story.py / scene.py / world.py / wilds.py / menu.py / sound.py / fx.py
+└─ assets/
+   ├─ pixel_art/      hero, quái, boss, đạn, hiệu ứng, khiên, đèn thiêng...
+   ├─ skill_art/      art của 10 chiêu thức (1x và các bản phóng x4..x10)
+   └─ element_icons/  icon 16px và huy hiệu 24px của 5 nguyên tố
+```
 
-### 1. Cài thư viện
-```bash
-pip install -r ngu_hanh/requirements.txt
+## Hệ thống asset
+`asset_loader.py` tự quét thư mục `assets/`:
+- Ưu tiên bản `1x` (hoặc bản phóng nhỏ nhất), phóng bằng `pygame.transform.scale` để giữ nét pixel.
+- Cache theo `(key, state, frame, size, flip, ...)`.
+- Thiếu file thì chỉ cảnh báo một lần rồi vẽ thủ công, game vẫn chạy bình thường.
+
+Chỉnh nhanh trong `asset_loader.py`:
+- `ANIM_FPS`: tốc độ animation từng loại
+- `GLOBAL_SPEED`: nhân tốc độ chung
+- `MAX_FIT_PX`: giới hạn phóng to hiệu ứng vùng lớn
+- `ENABLED`: bật/tắt toàn bộ asset
+
+Kiểm tra đủ file: `python -c "import pygame, asset_loader as A; pygame.init(); A.init(True); print(A.check())"` (in `[]` là đủ).
+
+## Ghi chú
+- Phần art chỉ ảnh hưởng hiển thị; hitbox (`pos`, `radius`) và số liệu gameplay không đổi.
+- Art khiên kim loại được gắn hiển thị cho Kim Cang Thuẫn vì game chưa có chiêu khiên kim riêng.
